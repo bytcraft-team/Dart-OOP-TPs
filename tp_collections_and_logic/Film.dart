@@ -2,7 +2,7 @@ class Film {
   String titre;
   String realisateur;
   int annee;
-  double note; 
+  double note;
   String genre;
   int duree;
   bool estDisponible;
@@ -77,7 +77,7 @@ void main() {
   );
   print("la durée moyenne des films : $dureeMoyenne");
 
-  //Trouvez le film le plus long  avec reduce() :
+  //T'rouvez le film le plus long  avec reduce() :
   print('------------------------------------------------------------------');
   Film filmLong = catalogue.reduce((a, b) => a.duree > b.duree ? a : b);
 
@@ -99,6 +99,17 @@ void main() {
     print("$r : $nbrFilms");
   });
 
+  //Groupez les films par réalisateur : affichez les titres de films par réalisateur :
+  print('------------------------------------------------------------------');
+
+  realisateurs.forEach((r) {
+    String titre = catalogue
+        .where((f) => f.realisateur == r)
+        .map((f) => f.titre)
+        .toString();
+    print("$r : $titre");
+  });
+
   //Calculez la note moyenne des films disponibles uniquement :
   print('------------------------------------------------------------------');
 
@@ -115,4 +126,12 @@ void main() {
     (f) => "Inception (${f.annee}) -- ${f.note}/10 \n",
   );
   print(newFilms);
+
+  print('------------------------------------------------------------------');
+
+  catalogue.forEach((f) {
+    if (f.note > 8) {
+      print("${f.titre} : ${f.note}");
+    }
+  });
 }
